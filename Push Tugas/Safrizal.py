@@ -28,20 +28,13 @@ for n in daftar_nilai:
     total = total + n
 rata_rata = total / jumlah
  
-if rata_rata >= 85:
-    predikat = "A"
-elif rata_rata >= 65:
-    predikat = "B"
-else:
-    predikat = "Tidak Lulus"
+status = "Lulus" if rata_rata >= batas_lulus else "Tidak Lulus"
  
 hasil = {
     "nama": nama,
     "rata_rata": rata_rata,
-    "predikat": predikat,
-    "lulus": rata_rata >= batas_lulus
+    "lulus": status
 }
- 
+ #
 if aktif:
-    print("\n=== HASIL ===")
-    print(json.dumps(hasil, indent=2))
+    print("Lulus:", hasil["lulus"])
